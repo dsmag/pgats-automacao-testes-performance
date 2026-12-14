@@ -158,10 +158,10 @@ Esse fluxo é executado nos modelos de carga fechado e aberto.
 
 | Método | Endpoint | Finalidades |
 |:---|:---|:---|
-| `POST` | `/auth/register` | Cadastrar um novo usuários |
-| `POST` | `/auth/login` | Autenticar o usuário e obter o tokens |
-| `GET` | `/products` | Consultar os produtoss |
-| `POST` | `/cart/itens` | Adicionar um produto disponível ao carrinhos |
+| `POST` | `/auth/register` | Cadastrar um novo usuário |
+| `POST` | `/auth/login` | Autenticar o usuário e obter o token |
+| `GET` | `/products` | Consultar os produtos |
+| `POST` | `/cart/itens` | Adicionar um produto disponível ao carrinho |
 
 O produto enviado ao carrinho é selecionado a partir da resposta do
 `GET /products`, considerando o estoque disponível. O token obtido no
