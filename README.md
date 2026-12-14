@@ -156,7 +156,7 @@ Esse fluxo é executado nos modelos de carga fechado e aberto.
 
 ## 4. Endpoints utilizados
 
-| Método | Endpoint | Finalidades |
+| Método | Endpoint | Finalidade |
 |:---|:---|:---|
 | `POST` | `/auth/register` | Cadastrar um novo usuário |
 | `POST` | `/auth/login` | Autenticar o usuário e obter o token |
