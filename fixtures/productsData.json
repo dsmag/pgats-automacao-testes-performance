@@ -1,0 +1,26 @@
+[
+    {
+        "search": "notebook",
+        "category": "Computers",
+        "minPrice": 1000,
+        "maxPrice": 5000,
+        "page": 1,
+        "limit": 10
+    },
+    {
+        "search": "mouse",
+        "category": "Computers",
+        "minPrice": 50,
+        "maxPrice": 500,
+        "page": 1,
+        "limit": 10
+    },
+    {
+        "search": "keyboard",
+        "category": "Computers",
+        "minPrice": 50,
+        "maxPrice": 1000,
+        "page": 1,
+        "limit": 10
+    }
+]
