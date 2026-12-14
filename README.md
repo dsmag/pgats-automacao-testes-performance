@@ -169,35 +169,50 @@ login é enviado na requisição de adição ao carrinho.
 
 ## 5. Estrutura do projeto
 
-``` text
+```text
 pgats-automacao-testes-performance/
+│
 ├── config/
 │   └── env.js
+│
 ├── fixtures/
 │   └── productsData.json
+│
 ├── helpers/
 │   ├── data/
 │   │   └── unique-data.js
+│   │
 │   └── requests/
 │       ├── cart.js
 │       ├── login.js
 │       ├── products.js
-│       └── register.js
+│       ├── register.js
+│       ├── orders.js
+│       └── search-products.js
+│
 ├── reports/
 │   ├── closed-model.html
-│   └── open-model.html
+│   ├── open-model.html
+│   ├── bonus-search-products.html
+│   └── bonus-orders.html
+│
 ├── tests/
 │   ├── closed-model.js
-│   └── open-model.js
+│   ├── open-model.js
+│   ├── bonus-search-products.js
+│   └── bonus-orders.js
+│
 └── README.md
 ```
 
--   `config`: configurações e variáveis de ambiente.
--   `fixtures`: massa de dados utilizada nos testes.
--   `helpers/data`: geração de dados únicos.
--   `helpers/requests`: funções responsáveis pelas chamadas à API.
--   `reports`: dashboards HTML gerados pelas execuções.
--   `tests`: scripts dos modelos fechado e aberto.
+### Organização das pastas
+
+- **config:** concentra as configurações e variáveis de ambiente.
+- **fixtures:** armazena os arquivos de massa de dados.
+- **helpers/data:** contém funções de geração e preparação de dados.
+- **helpers/requests:** concentra as funções responsáveis pelas requisições HTTP.
+- **reports:** armazena os relatórios HTML gerados pelo k6.
+- **tests:** contém os scripts dos modelos de carga fechado, aberto e dos testes de bônus.
 
 ------------------------------------------------------------------------
 
@@ -338,13 +353,13 @@ Os resultados demonstram que os dois endpoints ultrapassaram os SLOs estabelecid
 **GET /search/products:**
 
 ```bash
-K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/bonus-search-products.html k6 run test/k6/tests/bonus-search-products.js
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/bonus-search-products.html k6 run tests/bonus-search-products.js
 ```
 
 **POST /orders:**
 
 ```bash
-K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/bonus-orders.html k6 run test/k6/tests/bonus-orders.js
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/bonus-orders.html k6 run tests/bonus-orders.js
 ```
 
 Os relatórios HTML são gerados na pasta `reports/`.
