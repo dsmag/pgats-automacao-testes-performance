@@ -157,7 +157,7 @@ Esse fluxo é executado nos modelos de carga fechado e aberto.
 ## 4. Endpoints utilizados
 
 | Método | Endpoint | Finalidades |
-|---|---:|---:|
+|:---|:---|:---|
 | `POST` | `/auth/register` | Cadastrar um novo usuários |
 | `POST` | `/auth/login` | Autenticar o usuário e obter o tokens |
 | `GET` | `/products` | Consultar os produtoss |
@@ -289,7 +289,7 @@ Foram realizadas execuções dos modelos de carga fechado e aberto, contemplando
 ### Comparativo dos tempos médios
 
 | Endpoint | Modelo fechado | Modelo aberto |
-|---|---:|---:|
+|:---|:---|:---|
 | POST /register | 85,29 ms | 86,07 ms |
 | POST /login | 66,36 ms | 82,23 ms |
 | GET /products | 72,18 ms | 61,40 ms |
