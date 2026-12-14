@@ -300,3 +300,51 @@ As duas execuções apresentaram resultados satisfatórios, com 100% dos checks 
 Os tempos médios de resposta dos quatro endpoints permaneceram abaixo de 400 ms nos dois modelos de carga.
 
 Com base nos resultados obtidos, não foram identificados endpoints que ultrapassassem os critérios de desempenho ou taxa de falhas estabelecidos para o bônus da atividade.
+
+------------------------------------------------------------------------
+
+## 9. Testes bônus
+
+Foram identificados dois endpoints com perfis de degradação no código-fonte da API:
+
+- `GET /search/products`: perfil de lentidão abrupta.
+- `POST /orders`: perfil de erros abruptos.
+
+Os testes foram implementados separadamente, utilizando o modelo aberto (`ramping-arrival-rate`).
+
+### 9.1. Resultados
+
+**GET /search/products — Lentidão**
+
+- Requisições realizadas: 2.525.
+- Taxa média: 42,08 req/s.
+- Duração média: **1.500 ms** (SLO: 400 ms).
+- Mediana: 2.000 ms.
+- Taxa de falhas: 0%.
+- Iterações descartadas: 9.
+
+**POST /orders — Falhas**
+
+- Requisições ao endpoint: 174.
+- Pedidos com falha: 127.
+- Taxa de falhas: **72,98%** (SLO: 1%).
+- Duração média: 61,53 ms.
+- Iterações descartadas: 0.
+
+Os resultados demonstram que os dois endpoints ultrapassaram os SLOs estabelecidos. No teste de busca, foram registradas 9 iterações descartadas, indicando que a carga configurada não foi integralmente sustentada.
+
+### 9.2. Geração dos Web Dashboards
+
+**GET /search/products:**
+
+```bash
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/bonus-search-products.html k6 run test/k6/tests/bonus-search-products.js
+```
+
+**POST /orders:**
+
+```bash
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/bonus-orders.html k6 run test/k6/tests/bonus-orders.js
+```
+
+Os relatórios HTML são gerados na pasta `reports/`.
